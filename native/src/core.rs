@@ -40,6 +40,8 @@ fn defaults() -> Map<String, Value> {
         "bigPos": { "x": 0.5, "y": 0.44 },
         "bigWidth": 0.84,
         "bigSize": 1,
+        // How see-through the big lyrics are: 1 solid, down to 0.1 (never fully invisible).
+        "bigOpacity": 1,
         "bigAlign": "center",
         // Which monitor the overlay is on: "main", or a monitor's device name ("\\.\DISPLAY2").
         "screen": "main",
@@ -75,6 +77,7 @@ fn range(key: &str) -> Option<(f64, f64, f64)> {
         "cardNext" => (0.0, 4.0, 1.0),
         "bigWidth" => (0.25, 0.98, 0.01),
         "bigSize" => (0.4, 2.5, 0.01),
+        "bigOpacity" => (0.1, 1.0, 0.01),
         "audioDelay" => (0.0, 1000.0, 10.0),
         _ => return None,
     })
@@ -1091,7 +1094,7 @@ pub fn panel_action(name: &str, value: Value) {
         "reset-layout" => {
             let d = defaults();
             let mut patch = Map::new();
-            for k in ["card", "cardScale", "cardOpacity", "cardLyricsSide", "cardNext", "bigPos", "bigWidth", "bigSize", "bigAlign", "screen"] {
+            for k in ["card", "cardScale", "cardOpacity", "cardLyricsSide", "cardNext", "bigPos", "bigWidth", "bigSize", "bigOpacity", "bigAlign", "screen"] {
                 patch.insert(k.into(), d[k].clone());
             }
             c.update(patch);

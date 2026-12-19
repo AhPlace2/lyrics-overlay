@@ -821,6 +821,9 @@ impl Panel {
         group(pen, "Big lyrics", false);
         self.slider(pen, "bigSize", "Text size", s, 40.0, 250.0, 5.0, true, time);
         let y0 = pen.y;
+        self.slider(pen, "bigOpacity", "Text opacity", s, 10.0, 100.0, 5.0, true, time);
+        pen.tip_since(y0, "How solid the big lyrics are. Lower lets what's behind show through.");
+        let y0 = pen.y;
         self.slider(pen, "bigWidth", "Line width", s, 25.0, 98.0, 1.0, true, time);
         pen.tip_since(y0, "How much of the screen's width a line can take before it wraps.");
         pen.y += 4.0;

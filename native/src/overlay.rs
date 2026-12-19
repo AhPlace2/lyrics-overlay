@@ -1715,6 +1715,7 @@ impl Overlay {
         let entrance = self.ss("entrance", "rise");
         let align = self.ss("bigAlign", "center");
         let moving_colour = matches!(self.ss("colourMode", "accent").as_str(), "rainbow" | "fade");
+        let text_o = (self.sf("bigOpacity", 1.0) as f32).clamp(0.1, 1.0);
         let space_w = {
             let a = line(ctx, "x x", font.clone(), TEXT).size().x;
             let b = line(ctx, "xx", font.clone(), TEXT).size().x;
@@ -1835,7 +1836,7 @@ impl Overlay {
                     }
                     let ixf = about(centre, ms, vec2(0.0, mdy));
                     let xf = lxf * wxf * ixf;
-                    let op = lo * wo * mo;
+                    let op = lo * wo * mo * text_o;
                     if op <= 0.0 {
                         continue;
                     }
